@@ -1,0 +1,12 @@
+# Build outputs
+build/
+target/
+
+# Temporary junk
+*.log
+*.tmp
+
+# macOS cruft
+.DS_Store
+
+AGENTS.md
