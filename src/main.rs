@@ -1,6 +1,10 @@
+mod model;
+mod storage;
+
 use anyhow::Result;
-use chrono::Local;
 use clap::{Parser, Subcommand};
+use model::MintEvent;
+use storage::{build_summary, record_entry, show_recent};
 
 #[derive(Parser)]
 #[command(author, version, about = "NebulaLedger CLI", long_about = None)]
@@ -17,7 +21,7 @@ enum Commands {
         network: String,
         #[arg(short, long)]
         project: String,
-        #[arg(short, long, default_value = "")] 
+        #[arg(short, long, default_value = "")]
         note: String,
     },
     /// View the latest entries in the ledger
@@ -36,7 +40,8 @@ fn main() -> Result<()> {
     let cli = Cli::parse();
     match cli.command {
         Commands::Record { network, project, note } => {
-            record_entry(network, project, note)?;
+            let event = MintEvent::new(network, project, note);
+            record_entry(event)?;
         }
         Commands::View { count } => {
             show_recent(count)?;
@@ -45,22 +50,5 @@ fn main() -> Result<()> {
             build_summary(period)?;
         }
     }
-    Ok(())
-}
-
-fn record_entry(network: String, project: String, note: String) -> Result<()> {
-    let timestamp = Local::now();
-    println!("Recording mint for {project} on {network} at {timestamp}");
-    // persistence will be added later
-    Ok(())
-}
-
-fn show_recent(count: usize) -> Result<()> {
-    println!("Showing {count} recent ledger entries");
-    Ok(())
-}
-
-fn build_summary(period: Option<String>) -> Result<()> {
-    println!("Building a short summary for {:?}", period);
     Ok(())
 }
