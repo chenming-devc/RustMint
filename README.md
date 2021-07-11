@@ -16,3 +16,7 @@ NebulaLedger is a single-developer web3 mint tracking helper that feels like a s
 - Build a CLI parser and persistence layer.
 - Add serialization helpers for JSON and a simple renderer to dump Markdown previews.
 - Keep the workflow personal, like a hobby weekend project, and log the story along the way.
+
+## Personal Journal
+
+I keep a short log under `notes/weekend-log.md` to remind myself why a mint felt memorable. It is intentionally informal because NebulaLedger is a side hustle—every weekend I can square away a small entry and see how the project grows.
