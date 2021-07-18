@@ -1,6 +1,7 @@
 use anyhow::{Context, Result};
-use crate::model::MintEvent;
+use crate::{config::SUPPORTED_NETWORKS, model::MintEvent};
 use serde_json::to_writer_pretty;
+use std::collections::BTreeMap;
 use std::fs::File;
 use std::io::{BufReader, BufWriter};
 use std::path::Path;
@@ -26,14 +27,21 @@ pub fn show_recent(count: usize) -> Result<()> {
 
 pub fn build_summary(period: Option<String>) -> Result<()> {
     let events = read_events()?;
-    let mut per_network = std::collections::BTreeMap::new();
+    let mut per_network = BTreeMap::new();
     for entry in &events {
         *per_network.entry(entry.network.clone()).or_insert(0usize) += 1;
     }
     let period_label = period.unwrap_or_else(|| "recent".to_string());
     println!("NebulaLedger summary for {}:", period_label);
-    for (network, count) in per_network {
+    for &network in SUPPORTED_NETWORKS {
+        let count = per_network.get(network).copied().unwrap_or(0);
         println!("  - {}: {} mint notes", network, count);
+    }
+    for (network, count) in per_network {
+        if SUPPORTED_NETWORKS.contains(&network.as_str()) {
+            continue;
+        }
+        println!("  - {}: {} mint notes (custom network)", network, count);
     }
     Ok(())
 }

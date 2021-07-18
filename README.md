@@ -6,6 +6,7 @@ NebulaLedger is a single-developer web3 mint tracking helper that feels like a s
 - A CLI-first utility to capture mint stats, highlight unusual gas spikes, and remember the feeling of each drop with short notes.
 - Intended for personal use, so it keeps storage local, logs everything in a human-friendly log file, and can export a preview for sharing on a blog post.
 - Built with Rust to keep the runtime lean and the experience snappy.
+  - Out of the box it tracks Ethereum, Polygon, and Solana mints, but the ledger is free-form so I can add other chains later.
 
 ## Outline
 1. Track mints by network (Ethereum, Polygon, and Solana) and log them in a structured `events.json` file.
