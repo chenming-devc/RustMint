@@ -1,4 +1,5 @@
 mod config;
+mod export;
 mod model;
 mod storage;
 
@@ -35,6 +36,11 @@ enum Commands {
         #[arg(short, long)]
         period: Option<String>,
     },
+    /// Export a Markdown preview of the latest highlights
+    Export {
+        #[arg(short, long)]
+        dest: Option<String>,
+    },
 }
 
 fn main() -> Result<()> {
@@ -49,6 +55,9 @@ fn main() -> Result<()> {
         }
         Commands::Summary { period } => {
             build_summary(period)?;
+        }
+        Commands::Export { dest } => {
+            storage::export_highlights(dest)?;
         }
     }
     Ok(())

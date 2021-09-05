@@ -1,5 +1,5 @@
 use anyhow::{Context, Result};
-use crate::{config::SUPPORTED_NETWORKS, model::MintEvent};
+use crate::{config::SUPPORTED_NETWORKS, export, model::MintEvent};
 use serde_json::to_writer_pretty;
 use std::collections::BTreeMap;
 use std::fs::File;
@@ -61,5 +61,14 @@ fn persist_events(events: &[MintEvent]) -> Result<()> {
     let file = File::create(LEDGER_FILE).context("creating ledger file")?;
     let writer = BufWriter::new(file);
     to_writer_pretty(writer, events).context("serializing ledger events")?;
+    Ok(())
+}
+
+pub fn export_highlights(destination: Option<String>) -> Result<()> {
+    let events = read_events()?;
+    let markdown = export::render_markdown(&events);
+    let target = destination.unwrap_or_else(|| "preview.md".to_string());
+    export::persist_preview(&target, &markdown).context("writing preview file")?;
+    println!(\"Preview saved to {}\", target);
     Ok(())
 }
