@@ -18,6 +18,13 @@ NebulaLedger is a single-developer web3 mint tracking helper that feels like a s
 - Add serialization helpers for JSON and a simple renderer to dump Markdown previews.
 - Keep the workflow personal, like a hobby weekend project, and log the story along the way.
 
+## Usage
+
+- `cargo run -- record --network Ethereum --project \"Lazy Ape\" --note \"Claimed on a slow Monday\"`
+- `cargo run -- view --count 5` to see the most recent entries without leaving the terminal.
+- `cargo run -- summary --period weekly` to turn the ledger into a short recap.
+- `cargo run -- export --dest preview.md` to drop a Markdown preview that feels like a quick personal blog post.
+
 ## Personal Journal
 
 I keep a short log under `notes/weekend-log.md` to remind myself why a mint felt memorable. It is intentionally informal because NebulaLedger is a side hustle—every weekend I can square away a small entry and see how the project grows.
